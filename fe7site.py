@@ -151,7 +151,7 @@ def write_site(pages, glossary, units, items, music, recruit, enemies, site, jt=
         if groups:
             applied.update(src for _, _, src, _ in fixes[t])
             links = ''.join(f'<a href="https://www.bilibili.com/read/cv{cv}/" target="_blank">#{no}</a> '
-                            for _, _, (cv, no), _ in fixes[t])
+                            for cv, no in dict.fromkeys(src for _, _, src, _ in fixes[t]))  # 同一条目拆成的几处只列一次
             tag_html += f'<span class="src">堇天纠错 {links}</span>'
         return (f'<article id="t{t:04X}"><header><a href="#t{t:04X}">#{t:04X}</a>{tag_html}</header>'
                 + render(lines, groups) + '</article>'), bool(groups)
