@@ -21,7 +21,8 @@ SPEAKER_ALIASES = {**{k: v for k, v in JINTIAN_ALIASES.items() if v != '{军师�
                    '霍克艾': '霍凯', '多尔卡斯': '多尔克斯', '罗伊德': '罗依德', '戴斯蒙德': '德斯蒙德', '海尔曼': '桑塔鲁斯'}
 SUPPORT_TITLE = re.compile(r'【烈火(?:支援|之剑)[^】]*?([\u4e00-\u9fff]+)/([\u4e00-\u9fff]+)】')
 
-ITEM = re.compile(r'(\d+)、')
+# 条目编号行：「440、」，也有「30.5（增补）、」「447、海克托尔 单人结局（艾篇）」「113、（本条作废）」这样的
+ITEM = re.compile(r'(\d+(?:\.\d+)?)(?:（[^）]*）)?、([^【。，]*)')
 # 自动定位不了的条目，手动指定：条目号 -> [(文本ID, 本ROM里的原文, 修正行)]
 MANUAL = {
     360: [('0DE0', '刚才那头冰龙……被你亲手打倒的野兽……', [['奈哥尔', '那条冰龙……被你亲手打倒的野兽……']]),  # 原句跨两段文本
@@ -31,6 +32,7 @@ MANUAL = {
     654: [('0099', '=威尔：哦！', [['威尔', '哎~！']]),
           ('0099', '不过！即便是2岁', [['威尔', '不过啊~即便是2岁']])],  # 中间漏翻的「什~么嘛。」位置无法确定，未加
     704: [('00BB', '=疾：？\n疾：！', [['疾', '？！'], ['疾', '！　！　！']])],
+    443: [('0F1D', '=琳：真的……', [['琳', '真的吗……？']])],  # 按文字找只剩「真的」，会误中终章琳的「说真的，……」
     871: [('011D', '=露依斯：……', [['露易丝', '……？']])],
 }
 TAG = re.compile(r'【(火花|日文|英文|修正)】(.*)')
@@ -52,9 +54,12 @@ def parse(article):
     items, cur, seen_ref, variant = [], None, False, None
     for ln in article.split('\n'):
         s = ln.replace('**', '').strip()
-        if ITEM.fullmatch(s):
-            cur, seen_ref, variant = {'no': int(s[:-1]), 'hh': [], 'fix': []}, False, None
-            items.append(cur)
+        if m := ITEM.fullmatch(s):
+            no = float(m.group(1)) if '.' in m.group(1) else int(m.group(1))
+            gone = '作废' in s or '取消' in s  # 「（本条作废）」「（本条取消）」：作者撤回的条目
+            cur, seen_ref, variant = (None if gone else {'no': no, 'hh': [], 'fix': []}), False, None
+            if cur:
+                items.append(cur)
             continue
         if variant and s.startswith('（') and '）' in s:  # 「（对艾利乌德）……」：同一句的不同版本，各占一行
             variant[0].append([variant[1], s[s.index('）') + 1:].strip()])
@@ -67,7 +72,10 @@ def parse(article):
         if tag in ('日文', '英文'):
             seen_ref = True
         elif body:
-            if tag == '火花' and seen_ref:  # 作者笔误：参考译文之后的【火花】其实是【修正】
+            if tag == '火花' and cur['fix']:  # 同一编号下的又一句：另起一条
+                cur, seen_ref = {'no': cur['no'], 'hh': [], 'fix': []}, False
+                items.append(cur)
+            elif tag == '火花' and seen_ref:  # 作者笔误：参考译文之后的【火花】其实是【修正】
                 tag = '修正'
             dest = cur['hh'] if tag == '火花' else cur['fix']
             sp, t = split_speaker(body)
@@ -177,6 +185,10 @@ def main(src, readlist, rom_path):
                 ref = [x[3][0] for x in found[max(0, n - 3):n + 4] if len(x[3]) == 1] or uniq or near
                 i0 = min(near, key=lambda i: min(abs(i - r) for r in ref))
                 near = [i for i in near if abs(i - i0) <= 3]
+            raw = (sp, alias(it['hh'][0][1]))
+            if near and len(anchor) <= 2 and len(it['hh']) == 1 and sp:  # 「嗯。」之类：连标点都对上的整行才算，免得套进「哎，嗯嗯。」
+                whole = [i for i in near if raw in lines_of[i]]
+                anchor, near = (f'={sp}：{raw[1]}', whole) if whole else (anchor, near)
             if near:
                 rec.update(match='exact', anchor=anchor, ids=[f'{i:04X}' for i in near])
             else:  # 文字有出入（作者抄录差异），找最相似的位置
