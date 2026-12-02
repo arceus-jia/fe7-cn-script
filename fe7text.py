@@ -717,6 +717,9 @@ def build_pages(rom, tbl, faces):
     for a, b, levels in supports:
         lv = dict((t, l) for l, t in levels)
         items = entries([t for _, t in levels], tag=lambda t: f'【支援{lv[t]}】')
+        if not items:  # 潘特 × 露依斯：支援对话就是章节里的交谈，已收在剧情页，这里再列一次
+            where = {t: p['title'].split('　')[0] for p in pages for _, es in p['sections'] for t, *_ in es}
+            items = [(t, f'【支援{l}】{where[t]}中交谈', script(rom, tbl, t, faces)) for l, t in levels if t in where]
         if items:
             pairs.append((a, b, items, '·'.join(lv[t] for t, _, _ in items)))
     subpages, hub, first = [], [], {}
