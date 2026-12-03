@@ -91,15 +91,18 @@ def text(rom, tbl, i):
     return ''.join(out).strip()
 
 
-def script(rom, tbl, i, faces, state=None):
+def script(rom, tbl, i, faces, state=None, voice=None):
     """转成剧本行：[(说话人或None, 台词), ...]。faces: 头像编号 -> 人名。
-    state: 场景里已显示的头像 {'slots', 'cur'}，传入则沿用并更新（同一场景跨多条文本时）。"""
+    state: 场景里已显示的头像 {'slots', 'cur'}，传入则沿用并更新（同一场景跨多条文本时）。
+    voice: 从没有头像的位置开口时的说话人（如「画外音」），默认不标。"""
     state = {'slots': {}, 'cur': None} if state is None else state
     lines, buf, slots, cur = [], [], state['slots'], state['cur']
     for slot, name in SLOT_FIXES.get(i, {}).items():  # 本段从未加载、只能按同组场景补上的位置
         slots.setdefault(slot, name)
     speaker = slots.get(cur)
     fresh = set()  # 本段文本里加载过头像的位置
+    seen = set(slots)  # 本段里有人站过的位置：人移走后又从这里开口的，多半还是那个人，不算画外音
+    off = lambda c: slots.get(c, voice if c not in seen else None)
     pending_name = None  # 0x80 0x23 后第一行是名字标签
 
     def flush():
@@ -120,13 +123,13 @@ def script(rom, tbl, i, faces, state=None):
         elif c in (0x02, 0x03):
             flush()
         elif 0x08 <= c <= 0x0F:
-            flush(); cur = c; speaker = slots.get(c)
+            flush(); cur = c; speaker = off(c)
         elif c == 0x10:
             flush(); face = b[1] + (b[2] << 8) - 0x100
             name = faces.get(face, '头像%02X' % face)
             for k in [k for k, v in slots.items() if v == name and name and k not in fresh]:
                 del slots[k]  # 角色在本段换了位置：从上一段继承来的旧位置作废
-            slots[cur] = name; speaker = name; fresh.add(cur)
+            slots[cur] = name; speaker = name; fresh.add(cur); seen.add(cur)
         elif c == 0x11:
             flush(); slots.pop(cur, None); speaker = None
         elif c == 0x80:
@@ -136,13 +139,14 @@ def script(rom, tbl, i, faces, state=None):
                 flush(); pending_name = []
             elif b[1] in MOVE_TO:  # 移到有人的位置时两人互换（如波鲁和加斯敏轮流站到前排）
                 flush(); to = MOVE_TO[b[1]]
+                seen.update((cur, to))
                 moving = slots.pop(cur, None)
                 if moving is not None:  # 原位置已空（重复的移动指令）时不互换，只切换当前位置
                     other = slots.pop(to, None)
                     slots[to] = moving
                     if other is not None:
                         slots[cur] = other
-                cur, speaker = to, slots.get(to)
+                cur, speaker = to, off(to)
     flush()
     state['cur'] = cur
     if i in SPEAKER_FIXES:
@@ -157,6 +161,13 @@ SPEAKER_FIXES = {
     0x940: {'！': '塞拉', '你们为什么和山贼们交战？': '琳', '……被逼的。': '埃克', '就是就是。': '塞拉',
             '我们被误认为和你们一起的了！': '塞拉', '要不是你吵着要来看热闹，我们怎么会被卷进来？': '埃克',
             '对不起，请不要在意我们。': '埃克'},  # 中间一段用的是实际站位的左右镜像位置
+    # 以下几句从空位置开口，但按剧情是在场的人（或画面外的人）说的
+    0x921: {'是啊……请小心。': '琳', '多尔克斯先生，娜塔莉，两个人都要保重哦。': '琳'},
+    0xC35: {'也是，你们也快些吧。因为沙漠的夜晚可不安生。': '潘特'},
+    0xC19: {'上吧！让这个过分的男人好好反省反省！': None},  # 波鲁或加斯敏，分不出
+    0xC7D: {'别……碰我……': '贾法尔', '……': '贾法尔'},
+    0xCA3: {'别……碰我……': '贾法尔', '……': '贾法尔'},
+    0xCEB: {'基内维娅！': '画外音', '基内维娅！你在哪？': '画外音'},  # 德斯蒙德在门外，下一段才进来
 }
 
 
@@ -643,10 +654,12 @@ def build_pages(rom, tbl, faces):
             leftovers.setdefault(k, []).append(t)
     done, pages = set(), []
 
-    def entries(ids, tag=None):
-        out = []
+    def entries(ids, tag=None, carry=False):
+        out, st, prev = [], None, None
         for t in ids:
-            lines = script(rom, tbl, t, faces)
+            if not (carry and prev == t - 1 and reuses_faces(rom.raw(t))):  # 编号紧接上一段、没载入就开口：接着上一段的场面
+                st = {'slots': {}, 'cur': None}
+            lines, prev = script(rom, tbl, t, faces, st), t
             if t not in done and lines:
                 out.append((t, tag(t) if tag else tags.get(t, ''), lines))
             done.add(t)
@@ -687,7 +700,9 @@ def build_pages(rom, tbl, faces):
                     dead = op == GOTO_OP
                     continue
                 dead = False
-                keep = not new_scene and (TEXT_OPS[op][2] or reuses_faces(rom.raw(ids[0])))
+                reuse = TEXT_OPS[op][2] or reuses_faces(rom.raw(ids[0]))
+                keep = reuse and not new_scene
+                voice = '画外音' if reuse and new_scene else None  # 新场面里没载入头像就开口：画面外的声音
                 new_scene = False
                 if op in MODE_OPS:
                     tracks = [('A', ids[0], '【艾利乌德篇】'), ('B', ids[1], '【赫克托耳篇】')]
@@ -699,7 +714,7 @@ def build_pages(rom, tbl, faces):
                     done.update(ids[1:])
                 for track, t, tag in tracks:
                     st = state.get(track) if keep and state.get(track) else {'slots': {}, 'cur': None}
-                    lines = script(rom, tbl, t, faces, st)
+                    lines = script(rom, tbl, t, faces, st, voice)
                     state[track] = st
                     if op not in MODE_OPS and track == 'A':
                         state['B'] = {'slots': dict(st['slots']), 'cur': st['cur']}
@@ -709,7 +724,7 @@ def build_pages(rom, tbl, faces):
                             bgs[t] = shown_bg = bg
                     done.add(t)
         sections.append(('剧情', story))
-        rest = entries(t for k in ks for t in leftovers.get(k, []))
+        rest = entries((t for k in ks for t in leftovers.get(k, [])), carry=True)
         if rest:
             sections.append(('本章其他文本（战斗对话、阵亡台词、村庄、教学提示等）', rest))
         pages.append({'name': f'{n:02d}_{label}_{title}', 'title': f'{label}　{title}', 'sections': sections, 'bgs': bgs})
