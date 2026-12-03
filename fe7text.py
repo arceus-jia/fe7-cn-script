@@ -192,6 +192,7 @@ def face_names(rom, tbl):
     faces[0xFEFF] = '（当前角色）'  # [LoadFace 0xFFFF]：触发事件的单位
     faces[0xDF] = '安娜'  # 秘密商店、教学提示、第17章外传村庄都用这个头像
     faces[0xE0] = '肖克'  # 第18章，自称「我是肖克」
+    faces[0x5E] = '迪鲁汉'  # 赫30章，自称「我的名字是迪鲁汉」；头像查看器里误标成剑名「幽兰戴尔」
     return faces
 
 
@@ -666,12 +667,12 @@ def build_pages(rom, tbl, faces):
         story, bgs, bg, shown_bg = [], {}, None, None
         copy = lambda st: {k: v and {'slots': dict(v['slots']), 'cur': v['cur']} for k, v in st.items()}
         for k in ks:
-            state, saved, dead = {'A': None, 'B': None, 'alt': None}, {}, False
+            state, saved, dead, new_scene = {'A': None, 'B': None, 'alt': None}, {}, False, False
             btags = branch_tags(events[k], k, names)
             ttags = talk_events(rom, k, names)
             for pos, (op, ids) in enumerate(events[k]):
                 if op == BG_OP:
-                    bg = ids[0]
+                    bg, new_scene = ids[0], new_scene or ids[0].startswith('bg/')  # 换背景是新场面；插画只是对话中途插进来
                     continue
                 if op not in TEXT_OPS:  # 流程控制：记下跳转时的头像状态，跳转后进入标签时恢复
                     if op == LABEL_OP and ids[0] in saved:
@@ -686,7 +687,8 @@ def build_pages(rom, tbl, faces):
                     dead = op == GOTO_OP
                     continue
                 dead = False
-                keep = TEXT_OPS[op][2] or reuses_faces(rom.raw(ids[0]))
+                keep = not new_scene and (TEXT_OPS[op][2] or reuses_faces(rom.raw(ids[0])))
+                new_scene = False
                 if op in MODE_OPS:
                     tracks = [('A', ids[0], '【艾利乌德篇】'), ('B', ids[1], '【赫克托耳篇】')]
                 elif op in ALT_OPS:  # 另一分支从同一场面开始，显示完回到主线
