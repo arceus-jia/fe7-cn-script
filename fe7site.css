@@ -97,37 +97,59 @@ figure.scene img{display:block;width:100%;height:auto;border-radius:4px;image-re
 .ed h3 small{display:block;font-family:var(--sans);font-weight:400;font-size:13px;color:var(--brass);letter-spacing:.04em}
 .ed article{margin:.45em 0 0;padding:0;border:0}
 
-/* 角色主页：页头是一块菜单窗口（深蓝底 + 金边），左边官方立绘，右边游戏内头像、名字和人物说明 */
-.hero{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:0 20px;margin:1.2em 0 0;padding:16px 20px 0;
-  background:linear-gradient(180deg,var(--night2),var(--night));border:2px solid var(--gold);border-radius:6px;color:#fff;overflow:hidden}
-.hero .ill{margin:0;align-self:end}
-.hero .ill img{display:block;height:300px;width:auto;max-width:none;
-  -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
-.hero .id{padding-bottom:18px}
-.hero .pt{display:block;width:96px;height:80px;image-rendering:pixelated;transform:scaleX(-1);border-bottom:2px solid var(--gold);margin-bottom:.6em}
-.hero h1{color:#fff;margin:0;font-size:2em}
-.hero h1 small{color:var(--gold);letter-spacing:.04em}
-.hero p{color:#cfd6ee;font-size:15px;line-height:1.7;margin-top:.4em}
-@media (max-width:560px){.hero{grid-template-columns:1fr;padding-top:12px}.hero .ill{justify-self:center}.hero .ill img{height:240px}
-  .hero .id{display:grid;grid-template-columns:96px 1fr;gap:0 14px;align-items:end;padding-top:12px}
-  .hero .ill+.id{border-top:1px solid rgba(201,164,76,.4)}
-  .hero .pt{grid-row:span 2;margin:0}.hero h1{font-size:1.6em}}
-.cs .stat th,.cs .stat td{padding:.38em .5em}  /* 角色主页的能力表收窄，放得进正文宽度 */
+/* 角色主页：左栏资料卡（官方立绘 + 游戏头像、名字、说明、职业 / 加入 / 支援），右栏各节；FEH 画廊占满宽度 */
+.cp{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 48px;align-items:start;margin-top:1.4em}
+.ib .art{margin:0;border:2px solid var(--gold);border-radius:6px;overflow:hidden;background:linear-gradient(180deg,var(--night2),var(--night))}
+.ib .art img{display:block;width:100%;height:auto}
+.ib .art.feh img{aspect-ratio:5/6;object-fit:contain;object-position:50% 100%;padding:16px 14px 0}  /* FEH 立绘宽窄不一，固定框的比例 */
+.ib .name{display:flex;align-items:flex-end;gap:14px;margin:16px 0 0}
+.ib .pt{flex:none;width:96px;height:80px;image-rendering:pixelated;background:linear-gradient(180deg,var(--night2),var(--night));
+  border-bottom:2px solid var(--gold);border-radius:4px 4px 0 0}
+.ib h1{margin:0;font-size:2.1em;line-height:1.15}
+.ib h1 small{font-size:13px;letter-spacing:.04em;margin-bottom:.3em}
+.ib .desc{color:var(--muted);font-size:14px;line-height:1.7;margin:.8em 0 0}
+.ib dl{margin:1em 0 0;font-size:14px;line-height:1.65;border-top:1px solid var(--line)}
+.ib dl div{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:.8em;padding:.5em 0;border-bottom:1px solid var(--line)}
+.ib dt{color:var(--muted)}
+.ib dd{margin:0}
+.ib dd p{margin:0}
+.ib dd p+p{margin-top:.45em}
+.ib dd small{color:var(--brass);margin-right:.5em}
+.toc{display:flex;flex-wrap:wrap;gap:.25em 1.3em;font-size:15px;padding:.2em 0 .7em;border-bottom:1px solid var(--line)}
+.toc a{color:var(--muted)}
+.toc a:hover{color:var(--ember)}
+.cb h2{margin-top:1.8em}
+.cb h2:first-of-type{margin-top:1.2em}
+.cb>p{line-height:1.95}
+@media (max-width:860px){.cp{grid-template-columns:minmax(0,1fr)}.ib .art{max-width:280px;margin:0 auto}.cb{margin-top:1.4em}}
+.cs .stat th,.cs .stat td{padding:.38em .55em}  /* 角色主页的能力表收窄一些 */
 .orig{margin:.6em 0 0;font-size:14px;color:var(--muted)}
-.orig summary{cursor:pointer}
+.orig summary,.more summary{cursor:pointer}
 .orig p{margin:.4em 0 0;line-height:1.9}
+.more summary{color:var(--muted);font-size:15px}
 .credit{margin-top:2.4em}
 .chips{display:flex;flex-wrap:wrap;gap:.45em;margin:.6em 0 0}
 .chips a{border:1px solid var(--line);border-radius:999px;padding:.1em .8em;font-size:15px;background:var(--card);color:var(--ink);white-space:nowrap}
 .chips a.f{padding-left:.3em}
 .chips a:hover{border-color:var(--gold);text-decoration:none}
 .chips small{color:var(--muted);font-size:12px;margin-left:.4em}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:.8em 0 0;padding:0;list-style:none}
-.gallery a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin:.9em 0 0;padding:0;list-style:none}
+@media (max-width:480px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.gallery a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;color:var(--ink)}
 .gallery a:hover{border-color:var(--gold);text-decoration:none}
-.gallery img{display:block;width:100%;aspect-ratio:6/7;object-fit:contain;padding:8px 6px 0;background:linear-gradient(180deg,var(--night2),var(--night))}
-.gallery span{display:block;padding:.4em .7em .55em;font-size:14px;line-height:1.45}
+.gallery img{display:block;width:100%;aspect-ratio:6/7;object-fit:contain;object-position:50% 100%;padding:12px 10px 0;
+  background:linear-gradient(180deg,var(--night2),var(--night));border-bottom:2px solid var(--gold)}
+.gallery span{display:block;padding:.5em .8em .65em;font-size:15px;line-height:1.45}
 .gallery small{display:block;color:var(--brass);font-size:12px}
+#lb{width:min(92vw,560px);max-height:94vh;padding:18px 18px 14px;border:2px solid var(--gold);border-radius:8px;
+  background:linear-gradient(180deg,var(--night2),var(--night));color:#fff;text-align:center}
+#lb::backdrop{background:rgba(5,8,20,.78)}
+#lb img{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;margin:0 auto}
+#lb p{margin:.7em 0 .2em;font-family:var(--serif);font-size:18px}
+#lb p small{display:block;font-family:var(--sans);color:var(--gold);font-size:12px}
+#lb a{color:var(--gold);font-size:14px}
+#lb button{all:unset;position:absolute;top:6px;right:12px;cursor:pointer;font-size:26px;line-height:1;color:#cfd6ee}
+#lb button:focus-visible{outline:2px solid var(--gold)}
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:.8em 0 0;padding:0;list-style:none}
 .people a{display:block;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;color:var(--ink)}
 .people a:hover{border-color:var(--gold);text-decoration:none}

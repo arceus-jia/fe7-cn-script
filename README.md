@@ -119,7 +119,7 @@ python3 build.py
 | `music.json` | 游戏音乐的曲目表：英文曲名、使用场合（译自 Serenes Forest）、音频文件名 |
 | `recruit.json` | 角色入手方式（译自 Serenes Forest），章节写本站的章号 |
 | `chara.json` | 有主页的角色：火花译名、英文名、网址名，任天堂官网介绍的日文原文和中文翻译，FEH 各版本的称号、类别和攻略站链接 |
-| `chara/` | 角色主页的图片：`ill/` 是任天堂官网的立绘（8 张整幅背景图裁出了人物），`feh/` 是 FEH 攻略站各版本的普通立绘（缩到 360×420 以内、转成 WebP） |
+| `chara/` | 角色主页的图片：`ill/` 是任天堂官网的立绘（原图只有约 160 宽，用 Lanczos 放大 2 倍并轻微锐化；8 张整幅背景图裁出了人物），`feh/` 是 FEH 攻略站各版本的普通立绘（去掉透明边，缩到 560×660 以内、转成 WebP，点图在页内看大图） |
 | `music/` | 游戏音乐的音频：Serenes Forest 的 MP3 用 `afconvert in.mp3 -o out.m4a -f m4af -d aac -b 64000 -s 1 -q 127` 转成，共约 81MB |
 
 堇天修正的数据在 `jintian.json`，由 `jintian.py` 从专栏正文生成，记录了每条纠错的原文、修正文和它在游戏文本里的位置。译名表、笔误更正和版本号在 `fe7text.py` 里的 `JINTIAN_*` 常量中。
