@@ -97,31 +97,45 @@ figure.scene img{display:block;width:100%;height:auto;border-radius:4px;image-re
 .ed h3 small{display:block;font-family:var(--sans);font-weight:400;font-size:13px;color:var(--brass);letter-spacing:.04em}
 .ed article{margin:.45em 0 0;padding:0;border:0}
 
-/* 角色主页：左栏资料卡（官方立绘 + 游戏头像、名字、说明、职业 / 加入 / 支援），右栏各节；FEH 画廊占满宽度 */
-.cp{display:grid;grid-template-columns:300px minmax(0,1fr);gap:0 48px;align-items:start;margin-top:1.4em}
-.ib .art{margin:0;border:2px solid var(--gold);border-radius:6px;overflow:hidden;background:linear-gradient(180deg,var(--night2),var(--night))}
-.ib .art img{display:block;width:100%;height:auto}
-.ib .art.feh img{aspect-ratio:5/6;object-fit:contain;object-position:50% 100%;padding:16px 14px 0}  /* FEH 立绘宽窄不一，固定框的比例 */
-.ib .name{display:flex;align-items:flex-end;gap:14px;margin:16px 0 0}
-.ib .pt{flex:none;width:96px;height:80px;image-rendering:pixelated;background:linear-gradient(180deg,var(--night2),var(--night));
+/* 角色主页：上方左边是官方立绘（白底与纸色相乘，站在金线上），右边名字、说明、介绍、职业 / 加入 / 支援；
+   下方左栏各节和 FEH 画廊，右栏目录跟随滚动 */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 56px;align-items:center;margin:1.6em 0 0}
+.hero .art{margin:0;height:clamp(440px,80vh,700px);display:flex;align-items:flex-end;justify-content:center;
+  border-bottom:2px solid var(--gold);background:radial-gradient(48% 42% at 50% 55%,#fff,rgba(255,255,255,0))}
+.hero .art img{display:block;max-height:100%;width:auto;mix-blend-mode:multiply}
+.hero .art.feh img{mix-blend-mode:normal;max-height:92%}
+@media (prefers-color-scheme:dark){.hero .art.sf{background:#e4e7ef;border-radius:8px 8px 0 0}}
+.hero .name{display:flex;align-items:flex-end;gap:16px}
+.hero .pt{flex:none;width:96px;height:80px;image-rendering:pixelated;background:linear-gradient(180deg,var(--night2),var(--night));
   border-bottom:2px solid var(--gold);border-radius:4px 4px 0 0}
-.ib h1{margin:0;font-size:2.1em;line-height:1.15}
-.ib h1 small{font-size:13px;letter-spacing:.04em;margin-bottom:.3em}
-.ib .desc{color:var(--muted);font-size:14px;line-height:1.7;margin:.8em 0 0}
-.ib dl{margin:1em 0 0;font-size:14px;line-height:1.65;border-top:1px solid var(--line)}
-.ib dl div{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:.8em;padding:.5em 0;border-bottom:1px solid var(--line)}
-.ib dt{color:var(--muted)}
-.ib dd{margin:0}
-.ib dd p{margin:0}
-.ib dd p+p{margin-top:.45em}
-.ib dd small{color:var(--brass);margin-right:.5em}
-.toc{display:flex;flex-wrap:wrap;gap:.25em 1.3em;font-size:15px;padding:.2em 0 .7em;border-bottom:1px solid var(--line)}
+.hero h1{margin:0;font-size:3em;line-height:1.1;letter-spacing:.06em}
+.hero h1 small{font-size:14px;letter-spacing:.06em;margin-bottom:.5em}
+.hero .desc{font-family:var(--serif);font-size:18px;line-height:1.7;margin:1.1em 0 0;padding-left:.8em;border-left:3px solid var(--gold)}
+.hero .intro{margin:1.1em 0 0}
+.hero .intro>p{line-height:1.95}
+.hero dl{margin:1.2em 0 0;font-size:15px;line-height:1.65;border-top:1px solid var(--line)}
+.hero dl>div{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:1em;padding:.55em 0;border-bottom:1px solid var(--line)}
+.hero dt{color:var(--muted)}
+.hero dd{margin:0}
+.hero dd p{margin:0}
+.hero dd p+p{margin-top:.45em}
+.hero dd p small{color:var(--brass);margin-right:.5em}
+.hero dd .chips{margin:0}
+.cb{display:grid;grid-template-columns:minmax(0,1fr) 10rem;gap:0 48px}
+.cb>.sec{grid-column:1;grid-row:1}
+.toc{grid-column:2;grid-row:1;align-self:start;position:sticky;top:0;display:flex;flex-direction:column;gap:.35em;
+  margin-top:2.4em;padding:.9em 0 .9em 1em;border-left:2px solid var(--gold);font-size:15px}
 .toc a{color:var(--muted)}
 .toc a:hover{color:var(--ember)}
-.cb h2{margin-top:1.8em}
-.cb h2:first-of-type{margin-top:1.2em}
-.cb>p{line-height:1.95}
-@media (max-width:860px){.cp{grid-template-columns:minmax(0,1fr)}.ib .art{max-width:280px;margin:0 auto}.cb{margin-top:1.4em}}
+.sec h2{margin-top:1.8em}
+@media (max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero .art{height:clamp(320px,64vh,540px)}
+  .hero .id{margin-top:1.2em}
+  .hero h1{font-size:2.4em}
+  .cb{display:block}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap;gap:.25em 1.3em;margin-top:1.6em;padding:.2em 0 .7em;border-left:0;border-bottom:1px solid var(--line)}
+}
 .cs .stat th,.cs .stat td{padding:.38em .55em}  /* 角色主页的能力表收窄一些 */
 .orig{margin:.6em 0 0;font-size:14px;color:var(--muted)}
 .orig summary,.more summary{cursor:pointer}

@@ -376,6 +376,7 @@ def write_data(doc, units, items, glossary, recruit, T, who):
 
 
 ILL_SRC = 'https://www.nintendo.co.jp/n08/ae7j/chara/index.html'
+ART_SRC = 'https://serenesforest.net/gallery/blazing-sword/'
 FEH_SRC = 'https://guide.fire-emblem-heroes.com/zh/category/character/'
 LIGHTBOX_JS = ('(function(){var d=document.getElementById("lb"),im=d.querySelector("img"),cap=d.querySelector("p"),a=d.querySelector("a");'
                'document.querySelectorAll(".gallery a").forEach(function(g){g.onclick=function(){if(!d.showModal)return true;'
@@ -422,9 +423,6 @@ def write_chara(doc, chara, pages, units, recruit, glossary, art, T, who, articl
     for i, c in enumerate(chara):
         n, path = c['name'], seq[i][0]
         parts = []
-        if 'profile' in c:
-            parts.append(('官方介绍', f'<p>{esc(T(c["profile"]))}</p><details class="orig"><summary>日文原文</summary>'
-                                   f'<p lang="ja">{esc(c["jp"])}</p></details>'))
         mine = sorted((u for u in chars if u['name'] == n), key=lambda u: not u['lyn'])  # 琳篇的一条在前
         if mine:
             when = lambda u: T('琳篇' if u['lyn'] else '艾利乌德篇・赫克托耳篇') if len(mine) > 1 else '加入时'
@@ -434,10 +432,6 @@ def write_chara(doc, chara, pages, units, recruit, glossary, art, T, who, articl
             if any(g):  # 阿特斯不会升级，成长率全是 0
                 body += '<h3>成长率（%）</h3>' + stat_table(['', *growth_stats, '合计'], [('成长率', g + [sum(g)])], heat=len(growth_stats))
             parts.append(('能力', f'<div class="cs">{body}</div>'))
-        if n in hub:
-            sl, partners = hub[n]
-            parts.append(('支援', '<p class="note">点对象跳到支援对话。C·B·A 是可进行的支援等级。</p>' + chips(''.join(
-                f'<a class="f" href="{LINK}support/{sl}.html#s{j}">{who(o)}<small>{esc(lv)}</small></a>' for o, j, lv in partners))))
         cards = [(g, e) for g, _, es in endings for e in es if n in e['who']]
         if cards:
             body, last = '', None
@@ -453,10 +447,10 @@ def write_chara(doc, chara, pages, units, recruit, glossary, art, T, who, articl
                                        f'<a href="{LINK}{p}#t{t:04X}">{esc(T(lab))}<small>{k}</small></a>' for lab, p, t, k in seen[n]))
                                    + '</details>'))
 
-        # 左栏资料卡：官方立绘、游戏头像与名字、人物说明、职业 / 加入 / 支援
-        if 'profile' in c:
-            big = f'<figure class="art"><img src="{ASSET}img/chara/ill/{c["slug"]}.jpg" alt="{esc(T(n))}的官方立绘"></figure>'
-        elif c['feh']:  # 官网没有立绘的，用 FEH 的普通版本
+        # 上方：官方立绘 + 游戏头像与名字、人物说明、官方介绍、职业 / 加入 / 支援
+        if c.get('sf'):
+            big = f'<figure class="art sf"><img src="{ASSET}img/chara/art/{c["slug"]}.jpg" alt="{esc(T(n))}的官方立绘"></figure>'
+        elif c['feh']:  # 没有官方立绘的，用 FEH 的普通版本
             f = next((f for f in c['feh'] if f['cat'] == '英雄'), c['feh'][0])
             big = f'<figure class="art feh"><img src="{ASSET}img/chara/feh/{f["img"]}.webp" alt="{esc(T(n))}（FEH）"></figure>'
         else:
@@ -469,12 +463,16 @@ def write_chara(doc, chara, pages, units, recruit, glossary, art, T, who, articl
             facts.append(('加入', ''.join(
                 f'<p>{f"<small>{esc(T(label))}</small>" if len(joins[n]) > 1 else ""}'
                 + '、'.join(f'<a href="{chap[x]}">{esc(T(x))}</a>' for x in r['ch']) + f'<br>{esc(T(r["how"]))}</p>' for label, r in joins[n])))
-        if n in hub:
-            facts.append(('支援', f'<a href="#k{[h for h, _ in parts].index("支援")}">{len(hub[n][1])} 人</a>'))
-        ib = ('<aside class="ib">' + big + '<div class="name">' + (f'<img class="pt" src="{ASSET}{pt}" alt="">' if pt else '')
-              + f'<h1><small>{esc(c["en"])}{"　" + esc(c["jp_name"]) if "jp_name" in c else ""}</small>{esc(T(n))}</h1></div>'
-              + (f'<p class="desc">{esc(T(desc[n])).replace(" ", "<br>")}</p>' if desc.get(n) else '')
-              + ('<dl>' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts) + '</dl>' if facts else '') + '</aside>')
+        if n in hub:  # 点对象跳到支援对话，小字是可进行的支援等级
+            sl, partners = hub[n]
+            facts.append(('支援', chips(''.join(
+                f'<a class="f" href="{LINK}support/{sl}.html#s{j}">{who(o)}<small>{esc(lv)}</small></a>' for o, j, lv in partners))))
+        hero = ('<section class="hero">' + big + '<div class="id"><div class="name">' + (f'<img class="pt" src="{ASSET}{pt}" alt="">' if pt else '')
+                + f'<h1><small>{esc(c["en"])}{"　" + esc(c["jp_name"]) if "jp_name" in c else ""}</small>{esc(T(n))}</h1></div>'
+                + (f'<p class="desc">{esc(T(desc[n])).replace(" ", "<br>")}</p>' if desc.get(n) else '')
+                + (f'<div class="intro"><p>{esc(T(c["profile"]))}</p><details class="orig"><summary>日文原文</summary>'
+                   f'<p lang="ja">{esc(c["jp"])}</p></details></div>' if 'profile' in c else '')
+                + ('<dl>' + ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts) + '</dl>' if facts else '') + '</div></section>')
 
         gallery = ''
         if c['feh']:
@@ -486,14 +484,15 @@ def write_chara(doc, chara, pages, units, recruit, glossary, art, T, who, articl
                        + '</ul><dialog id="lb"><button type="button" aria-label="关闭">×</button><img alt=""><p></p>'
                        '<a target="_blank" rel="noopener">在官方攻略站查看介绍</a></dialog>' + f'<script>{LIGHTBOX_JS}</script>')
         toc = [(f'#k{j}', h) for j, (h, _) in enumerate(parts)] + ([('#feh', 'FEH 形象')] if c['feh'] else [])
-        credit = ([f'官方立绘与介绍出自<a href="{ILL_SRC}" target="_blank" rel="noopener">任天堂官网的《烈火之剑》角色介绍</a>，'
-                   '介绍由日文译出，立绘按原图放大了 2 倍。'] if 'profile' in c else []) + \
+        credit = ([f'立绘出自 <a href="{ART_SRC}" target="_blank" rel="noopener">Serenes Forest 的《烈火之剑》图库</a>'
+                   '（官方大图和画集扫描，扫描页去掉了底纹和文字框）。'] if c.get('sf') else []) + \
+                 ([f'官方介绍出自<a href="{ILL_SRC}" target="_blank" rel="noopener">任天堂官网的《烈火之剑》角色介绍</a>，由日文译出。'] if 'profile' in c else []) + \
                  ([f'FEH 形象出自<a href="{FEH_SRC}" target="_blank" rel="noopener">《火焰纹章 英雄》官方攻略站</a>。'] if c['feh'] else [])
         top, bottom = pagers(seq, i, '上一位', '下一位')
-        doc(path, n, top + '<div class="cp">' + ib + '<div class="cb"><nav class="toc">'
-            + ''.join(f'<a href="{h}">{t}</a>' for h, t in toc) + '</nav>'
-            + ''.join(f'<h2 id="k{j}">{h}</h2>{body}' for j, (h, body) in enumerate(parts)) + '</div></div>' + gallery
-            + (f'<p class="note credit">{"".join(credit)}图片版权归 Nintendo / INTELLIGENT SYSTEMS 所有。</p>' if credit else ''),
+        doc(path, n, top + hero + '<div class="cb"><nav class="toc">'
+            + ''.join(f'<a href="{h}">{t}</a>' for h, t in toc) + '</nav><div class="sec">'
+            + ''.join(f'<h2 id="k{j}">{h}</h2>{body}' for j, (h, body) in enumerate(parts)) + gallery
+            + (f'<p class="note credit">{"".join(credit)}图片版权归 Nintendo / INTELLIGENT SYSTEMS 所有。</p>' if credit else '') + '</div></div>',
             wide=True, pager=bottom)
 
     def card(c):
