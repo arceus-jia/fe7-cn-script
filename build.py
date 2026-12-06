@@ -56,13 +56,15 @@ def main():
     units, items = unit_data(rom, tbl), item_data(rom, tbl)
     music = json.load(open(os.path.join(here, 'music.json'), encoding='utf-8'))  # 曲目表，音频在 music/
     recruit = json.load(open(os.path.join(here, 'recruit.json'), encoding='utf-8'))  # 入手方式，译自 Serenes Forest
+    chara = json.load(open(os.path.join(here, 'chara.json'), encoding='utf-8'))['chars']  # 角色主页：官网立绘与简介、FEH 形象，图片在 chara/
     enemies = [[(ROUTES.get(k), chapter_enemies(rom, tbl, k)) for k in ks] for ks, _ in CHAPTERS]
     shutil.rmtree(site, ignore_errors=True)  # docs/ 全部由脚本生成，先清空，免得留下改名前的旧页面
     os.makedirs(site)
     shutil.copytree(os.path.join(here, 'music'), os.path.join(site, 'music'))
-    art = export_art(rom, tbl, faces, pages, units[0], items, site)
-    write_site(pages, glossary, units, items, music, recruit, enemies, site, art=art)  # GitHub Pages：main 分支 /docs
-    write_site(pages, glossary, units, items, music, recruit, enemies, site, jt={'fixes': fixes, 'names': JINTIAN_NAMES}, art=art)
+    shutil.copytree(os.path.join(here, 'chara'), os.path.join(site, 'img', 'chara'))
+    art = export_art(rom, tbl, faces, pages, units[0], items, site, people=[c['name'] for c in chara])
+    write_site(pages, glossary, units, items, music, recruit, enemies, site, art=art, chara=chara)  # GitHub Pages：main 分支 /docs
+    write_site(pages, glossary, units, items, music, recruit, enemies, site, jt={'fixes': fixes, 'names': JINTIAN_NAMES}, art=art, chara=chara)
 
     # 自检：几处人工核对过的原文和数据
     assert '纵横捭阖' in text(rom, tbl, 0x6CD).replace('\n', '')
@@ -82,6 +84,9 @@ def main():
     caelin = enemies[19][0][1]  # 艾15章・赫16章：四种模式开场敌军人数、头目、艾篇普通第3～4回合的山贼增援
     assert [len(g) for g in caelin['main']] == [19, 21, 18, 24] and caelin['main'][0][0]['name'] == '巴乌卡'
     assert (3, 4, (0,)) in [r[:3] for r in caelin['reinf']]
+    assert {c['name'] for c in chara} <= set(art['portrait'])  # chara.json 的名字都对得上游戏里的人物
+    hector = open(os.path.join(site, 'chara', 'hector.html'), encoding='utf-8').read()
+    assert '现任侯爵尤瑟的弟弟' in hector and hector.count('img/chara/feh/') == 8 and 'support/sup' in hector  # 官网介绍、FEH 形象、支援
     print('完成：', out, site)
 
 

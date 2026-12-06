@@ -97,6 +97,46 @@ figure.scene img{display:block;width:100%;height:auto;border-radius:4px;image-re
 .ed h3 small{display:block;font-family:var(--sans);font-weight:400;font-size:13px;color:var(--brass);letter-spacing:.04em}
 .ed article{margin:.45em 0 0;padding:0;border:0}
 
+/* 角色主页：页头是一块菜单窗口（深蓝底 + 金边），左边官方立绘，右边游戏内头像、名字和人物说明 */
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:0 20px;margin:1.2em 0 0;padding:16px 20px 0;
+  background:linear-gradient(180deg,var(--night2),var(--night));border:2px solid var(--gold);border-radius:6px;color:#fff;overflow:hidden}
+.hero .ill{margin:0;align-self:end}
+.hero .ill img{display:block;height:300px;width:auto;max-width:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.hero .id{padding-bottom:18px}
+.hero .pt{display:block;width:96px;height:80px;image-rendering:pixelated;transform:scaleX(-1);border-bottom:2px solid var(--gold);margin-bottom:.6em}
+.hero h1{color:#fff;margin:0;font-size:2em}
+.hero h1 small{color:var(--gold);letter-spacing:.04em}
+.hero p{color:#cfd6ee;font-size:15px;line-height:1.7;margin-top:.4em}
+@media (max-width:560px){.hero{grid-template-columns:1fr;padding-top:12px}.hero .ill{justify-self:center}.hero .ill img{height:240px}
+  .hero .id{display:grid;grid-template-columns:96px 1fr;gap:0 14px;align-items:end;padding-top:12px}
+  .hero .ill+.id{border-top:1px solid rgba(201,164,76,.4)}
+  .hero .pt{grid-row:span 2;margin:0}.hero h1{font-size:1.6em}}
+.cs .stat th,.cs .stat td{padding:.38em .5em}  /* 角色主页的能力表收窄，放得进正文宽度 */
+.orig{margin:.6em 0 0;font-size:14px;color:var(--muted)}
+.orig summary{cursor:pointer}
+.orig p{margin:.4em 0 0;line-height:1.9}
+.credit{margin-top:2.4em}
+.chips{display:flex;flex-wrap:wrap;gap:.45em;margin:.6em 0 0}
+.chips a{border:1px solid var(--line);border-radius:999px;padding:.1em .8em;font-size:15px;background:var(--card);color:var(--ink);white-space:nowrap}
+.chips a.f{padding-left:.3em}
+.chips a:hover{border-color:var(--gold);text-decoration:none}
+.chips small{color:var(--muted);font-size:12px;margin-left:.4em}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:.8em 0 0;padding:0;list-style:none}
+.gallery a{display:block;height:100%;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;color:var(--ink)}
+.gallery a:hover{border-color:var(--gold);text-decoration:none}
+.gallery img{display:block;width:100%;aspect-ratio:6/7;object-fit:contain;padding:8px 6px 0;background:linear-gradient(180deg,var(--night2),var(--night))}
+.gallery span{display:block;padding:.4em .7em .55em;font-size:14px;line-height:1.45}
+.gallery small{display:block;color:var(--brass);font-size:12px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:.8em 0 0;padding:0;list-style:none}
+.people a{display:block;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;color:var(--ink)}
+.people a:hover{border-color:var(--gold);text-decoration:none}
+.people img,.people i{display:block;width:100%;aspect-ratio:6/5;object-fit:contain;image-rendering:pixelated;
+  background:linear-gradient(180deg,var(--night2),var(--night));border-bottom:2px solid var(--gold)}
+.people span{display:block;padding:.3em .3em .35em;font-size:15px}
+a.who:hover{text-decoration:none}
+a.who:hover b{text-decoration:underline}
+
 /* 上一章 / 下一章 */
 .pager{display:flex;gap:12px;margin:2.4em 0 0}
 .pager a{flex:1;display:block;padding:.6em .9em;border:1px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);line-height:1.5}

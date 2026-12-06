@@ -1,0 +1,1102 @@
+{
+ "source": {
+  "ill": "https://www.nintendo.co.jp/n08/ae7j/chara/index.html",
+  "feh": "https://guide.fire-emblem-heroes.com/zh/category/character/"
+ },
+ "chars": [
+  {
+   "name": "琳",
+   "en": "Lyn",
+   "slug": "lyn",
+   "jp_name": "リン",
+   "jp": "リキア地方の貴族、キアラン侯爵の孫娘。父親はサカ人で、15の歳まで草原で遊牧生活を送っていた。初めはリキアの貴族に反感を抱いているが、エリウッドや、さまざまな人に出会い、次第に心を開いていく。気丈で、男勝りだが、物事を冷静にみる力ももつ。女ながら、その剣技は見る者の目を引き付ける。",
+   "profile": "利西亚地方的贵族、基亚兰侯爵的孙女。父亲是萨卡人，她十五岁之前一直在草原上过着游牧生活。起初对利西亚的贵族怀有反感，但在遇到艾利乌德和形形色色的人之后，渐渐敞开了心扉。性格刚强，不输男子，也有冷静看待事物的眼光。虽是女子，剑技却让见者无不瞩目。",
+   "feh": [
+    {
+     "nick": "草原的女爵",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001002000010-2/",
+     "img": "lin_lady_of_the_plains"
+    },
+    {
+     "nick": "草原的新娘",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001002000133-2/",
+     "img": "lin_bride_of_the_plains"
+    },
+    {
+     "nick": "偉大的女爵",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001002000167-2/",
+     "img": "lin_brave_lady"
+    },
+    {
+     "nick": "飄盪風中的思緒",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001002000218-2/",
+     "img": "lin_winds_embrace"
+    },
+    {
+     "nick": "風之女爵",
+     "cat": "傳承英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/lyn_lady_of_the_wind/",
+     "img": "lyn_lady_of_the_wind"
+    },
+    {
+     "nick": "盛夏的女爵",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001002000396/",
+     "img": "lyn_lady_of_the_beach"
+    },
+    {
+     "nick": "友情的雙忍",
+     "cat": "連翼英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001002000582-2/",
+     "img": "lin_ninja-friend_duo"
+    },
+    {
+     "nick": "烈焰龍捲風",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001002000846-2/",
+     "img": "lin_blazing_whirlwind"
+    },
+    {
+     "nick": "草原之風",
+     "cat": "神階英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001002001295-2/",
+     "img": "lin_plains_wind"
+    },
+    {
+     "nick": "驅散黑暗的煌星",
+     "cat": "雙界英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001002001316-2/",
+     "img": "lin_glitters_of_hope"
+    },
+    {
+     "nick": "蒼天與大地的指引",
+     "cat": "雙界英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001002001415-2/",
+     "img": "lin_earth_and_sky"
+    }
+   ]
+  },
+  {
+   "name": "塞因",
+   "en": "Sain",
+   "slug": "sain",
+   "jp_name": "セイン",
+   "jp": "リキア諸侯の一人、キアラン侯爵に仕える騎士。軽い性格で、かなりの女性好きだが、その戦闘能力は、なかなかのもの。１５年前にサカ人と駆け落ちした侯爵の娘と、その家族への使者としてサカを訪れる。",
+   "profile": "侍奉利西亚诸侯之一基亚兰侯爵的骑士。性格轻浮，非常喜欢女性，但战斗能力相当不错。十五年前，侯爵的女儿与萨卡人私奔，他作为使者前往萨卡，去见她和她的家人。",
+   "feh": [
+    {
+     "nick": "基亞蘭的碧騎士",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06004002000812-2/",
+     "img": "sein_green_lance"
+    }
+   ]
+  },
+  {
+   "name": "肯特",
+   "en": "Kent",
+   "slug": "kent",
+   "feh": [
+    {
+     "nick": "基亞蘭的紅騎士",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06004003000813-2/",
+     "img": "kent_crimson_shield"
+    }
+   ]
+  },
+  {
+   "name": "芙罗利娜",
+   "en": "Florina",
+   "slug": "florina",
+   "jp_name": "フロリーナ",
+   "jp": "リンのサカ時代からの親友。一人前の天馬騎士になるために修行中。優しく女らしい性格だが、気弱で男性が苦手。キアランへと旅立ったリンを追いかけてくる。",
+   "profile": "琳在萨卡时就结识的挚友。为了成为独当一面的天马骑士正在修行。性格温柔，很有女孩子气，但胆子小，害怕男性。她追着前往基亚兰的琳而来。",
+   "feh": [
+    {
+     "nick": "可愛的天馬騎士",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06010003000044-2/",
+     "img": "flolina_lovely_flier"
+    },
+    {
+     "nick": "晴空的天馬騎士",
+     "cat": "開花英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06010003000811-2/",
+     "img": "flolina_azure-sky_knight"
+    }
+   ]
+  },
+  {
+   "name": "威尔",
+   "en": "Wil",
+   "slug": "wil",
+   "feh": [
+    {
+     "nick": "稀世的弓箭手",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06006001001025-2/",
+     "img": "will_unequaled_archer"
+    }
+   ]
+  },
+  {
+   "name": "多尔克斯",
+   "en": "Dorcas",
+   "slug": "dorcas",
+   "jp_name": "ドルカス",
+   "jp": "ベルン王国の端にある、貧しい村に暮らす男。足が悪い妻の治療費を稼ぐため、山賊団に入っている。無口で表情に乏しいが、性格はおだやかで家族想い。",
+   "profile": "住在伯尔尼王国边境一个贫穷村庄的男人。为了赚钱给腿脚不便的妻子治病，加入了山贼团。沉默寡言，表情不多，但性情温和，很顾家。",
+   "feh": [
+    {
+     "nick": "冷靜的戰士",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06008005000187-2/",
+     "img": "dorcas_serene_warrior"
+    },
+    {
+     "nick": "劈南瓜的斧頭",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06008005000302-2/",
+     "img": "dorcas_pumpkin_smasher"
+    }
+   ]
+  },
+  {
+   "name": "塞拉",
+   "en": "Serra",
+   "slug": "serra",
+   "jp_name": "セーラ",
+   "jp": "オスティア家に仕えるシスター。ベルンからオスティアに戻る途中、リンたちに出会う。打算的でちゃっかりした性格。かわいい顔からは想像できない毒舌家。",
+   "profile": "侍奉奥斯迪亚家的修女。在从伯尔尼返回奥斯迪亚的途中遇到了琳一行人。性格精于算计，很会占便宜。说话非常刻薄，与她可爱的长相完全对不上号。",
+   "feh": [
+    {
+     "nick": "吵鬧的修女",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06003003000088-2/",
+     "img": "serra_outspoken_cleric"
+    }
+   ]
+  },
+  {
+   "name": "埃克",
+   "en": "Erk",
+   "slug": "erk",
+   "feh": [
+    {
+     "nick": "睿智的魔道士",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06007003000647-2/",
+     "img": "elk_studious_mage"
+    }
+   ]
+  },
+  {
+   "name": "鲁斯",
+   "en": "Rath",
+   "slug": "rath",
+   "jp_name": "ラス",
+   "jp": "馬上で弓を自在に操る弓兵でサカ地方のクトラ族出身。独自の生き方を貫いているためか、周囲に人をよせつけない空気を漂わせている。同じ草原の民にのみ、わずかに心を許し助力を惜しまない。",
+   "profile": "出身萨卡地方库特拉族、能在马上自如射箭的弓兵。或许是因为坚持着自己的活法，他身上有一种让人难以接近的气息。只对同为草原之民的人稍稍敞开心扉，并且不吝出手相助。",
+   "feh": [
+    {
+     "nick": "草原的幼狼",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06011101000490-2/",
+     "img": "rath_wolf_of_sacae"
+    }
+   ]
+  },
+  {
+   "name": "马修",
+   "en": "Matthew",
+   "slug": "matthew",
+   "jp_name": "マシュー",
+   "jp": "謎の盗賊。アラフェンにある村を訪ねると自ら仲間入りを申し出る。不真面目で、気安い雰囲気を持つが、何かと裏を感じさせる男。",
+   "profile": "神秘的盗贼。造访阿拉芬的某个村子时，他会主动提出加入。看起来吊儿郎当、很好相处，却总让人觉得背后另有隐情。",
+   "feh": [
+    {
+     "nick": "義賊",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06003002000003/",
+     "img": "matthew_faithful_spy"
+    }
+   ]
+  },
+  {
+   "name": "尼尔斯",
+   "en": "Nils",
+   "slug": "nils",
+   "jp_name": "ニルス",
+   "jp": "攫われた姉ニニアンを取り戻すため、リンに助けを求めにきた少年。姉と同じく、危険を察知する不思議な能力の持ち主。その力のためか、謎の組織に狙われていて、どこか人を信じきれない様子を見せることも。",
+   "profile": "为了救回被掳走的姐姐妮妮安，前来向琳求助的少年。和姐姐一样，拥有察觉危险的不可思议的能力。或许是因为这份力量，他被神秘的组织盯上，有时会显得不太敢相信别人。",
+   "feh": [
+    {
+     "nick": "爽朗的笛音",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06019001100487-2/",
+     "img": "nils_bright_bard"
+    },
+    {
+     "nick": "永遠的星之旅人",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06019001100861-2/",
+     "img": "nils_wandering_star"
+    },
+    {
+     "nick": "冰晶旋律",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06019001101141-2/",
+     "img": "nils_snowflake_melody"
+    }
+   ]
+  },
+  {
+   "name": "露西亚",
+   "en": "Lucius",
+   "slug": "lucius",
+   "jp_name": "ルセア",
+   "jp": "レイヴァンの従者。オスティアへの復讐心を燃やす主人のことを気遣い、心を痛めている。木漏れ日のようにおだやかな性格で、近くにいる者を和ませる存在。",
+   "profile": "雷万的随从。主人燃起了对奥斯迪亚的复仇之心，他为此担忧、痛心。性格如林间洒下的阳光般温和，能让身边的人感到安心。",
+   "feh": [
+    {
+     "nick": "慈悲之光",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06005002000109-2/",
+     "img": "ruthea_the_light"
+    },
+    {
+     "nick": "潛藏的光",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06005002000938-2/",
+     "img": "ruthea_calming_light"
+    }
+   ]
+  },
+  {
+   "name": "瓦雷斯",
+   "en": "Wallace",
+   "slug": "wallace",
+   "jp_name": "ワレス",
+   "jp": "キアラン騎士隊に所属していた重騎士。数年前に退役していたが、侯弟ラングレンの要請によりニセ公女（リンにかけられた疑い）を討つため、騎士隊に復帰する。己が道を突き進む豪快な気性で、周囲の者に迷惑をかけることが多い。今も昔も、新兵の訓練を趣味にしている。",
+   "profile": "曾隶属基亚兰骑士队的重骑士。几年前已经退役，但应侯弟兰格林的请求，为讨伐冒牌公女（琳被扣上的嫌疑）回到了骑士队。性格豪放，一意孤行，常给周围的人添麻烦。不论过去还是现在，都以训练新兵为乐。",
+   "feh": [
+    {
+     "nick": "基亞蘭的巨岩",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06004001001360-2/",
+     "img": "wallace_caelins_iron_hand"
+    }
+   ]
+  },
+  {
+   "name": "艾利乌德",
+   "en": "Eliwood",
+   "slug": "eliwood",
+   "jp_name": "エリウッド",
+   "jp": "リキア地方の有力貴族、フェレ侯爵の息子。優しく正義感の強い性格。何事に対してもまじめで礼儀正しい。尊敬する父の失踪に心を痛め、数名の兵を連れ、捜索の旅に出る。実戦の経験は持たないが、剣の腕は確か。",
+   "profile": "利西亚地方有权势的贵族、菲雷侯爵之子。性格温柔，正义感强。对任何事都认真而有礼。敬爱的父亲失踪让他忧心忡忡，于是带着几名士兵踏上了寻父之旅。虽然没有实战经验，剑术却很扎实。",
+   "feh": [
+    {
+     "nick": "呂基亞第一的騎士",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001001000025-2/",
+     "img": "eliwod_knight_of_lycia"
+    },
+    {
+     "nick": "愛的奉獻",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001001000219-2/",
+     "img": "eliwod_devoted_love"
+    },
+    {
+     "nick": "烈火勇猛騎士",
+     "cat": "傳承英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001001000393/",
+     "img": "eliwood_blazing_knight"
+    },
+    {
+     "nick": "費雷侯爵",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001001000412/",
+     "img": "eliwood_marquess_pherae"
+    },
+    {
+     "nick": "與好友的約定",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001001000935-2/",
+     "img": "eliwod_pledged_friend"
+    },
+    {
+     "nick": "紅髮勳爵",
+     "cat": "響心英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001001001356-2/",
+     "img": "eliwod_noble_ablaze"
+    }
+   ]
+  },
+  {
+   "name": "马库斯",
+   "en": "Marcus",
+   "slug": "marcus",
+   "feh": [
+    {
+     "nick": "費雷的聖騎士",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06002001001358-2/",
+     "img": "marcus_knight_of_pherae"
+    }
+   ]
+  },
+  {
+   "name": "罗文",
+   "en": "Lowen",
+   "slug": "lowen",
+   "feh": [
+    {
+     "nick": "費雷的侍從騎士",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06002004001359-2/",
+     "img": "lowen_apprentice_knight"
+    }
+   ]
+  },
+  {
+   "name": "蕾贝卡",
+   "en": "Rebecca",
+   "slug": "rebecca",
+   "jp_name": "レベッカ",
+   "jp": "リキア地方、フェレとサンタルスの領境近くにある村の村長の娘。自分の村を山賊から救ってくれたエリウッドを助けるため、父親捜しの旅に同行する。自らも家出した兄を捜している。面倒見がよく、いつも笑顔の素朴な少女。",
+   "profile": "利西亚地方菲雷与桑塔鲁斯领地交界附近一个村子的村长之女。为了报答从山贼手中救下村子的艾利乌德，她加入了寻找他父亲的旅程。她自己也在寻找离家出走的哥哥。是个爱照顾人、总是笑容满面的朴实少女。",
+   "feh": [
+    {
+     "nick": "樸實的野花",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06006002000111-2/",
+     "img": "rebacca_wildflower"
+    },
+    {
+     "nick": "爽朗的笑容",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06006002000937-2/",
+     "img": "rebacca_breezy_scamp"
+    },
+    {
+     "nick": "沐浴於陽光之下",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06006002001417-2/",
+     "img": "rebacca_in_the_suns_rays"
+    }
+   ]
+  },
+  {
+   "name": "巴特尔",
+   "en": "Bartre",
+   "slug": "bartre",
+   "jp_name": "バアトル",
+   "jp": "フェレの村で、エリウッド護衛として雇われた傭兵。すべてにおいて大げさだが、義理と人情を大事にする快男児。これぞと思う相手を見つけては、勝負をもちかけ、力の向上を目指している。",
+   "profile": "在菲雷的村子里被雇来护卫艾利乌德的佣兵。做什么都很夸张，却是个看重情义的好汉。一遇到他认可的对手就要找人比试，以此磨炼自己的实力。",
+   "feh": []
+  },
+  {
+   "name": "赫克托耳",
+   "en": "Hector",
+   "slug": "hector",
+   "jp_name": "ヘクトル",
+   "jp": "リキア地方最大の領地をもつ、オスティア侯爵家の者。現侯爵ウーゼルの弟にあたる。無鉄砲で乱暴なところがあるが、さっぱりとした気性の好ましい青年。エリウッドとは、幼なじみで親友という関係である。エリウッドの父捜しの旅に合流し、その後、常に行動をともにする。斧を自在に操る剛の者。",
+   "profile": "利西亚地方领地最大的奥斯迪亚侯爵家的一员，现任侯爵尤瑟的弟弟。虽然有些莽撞粗鲁，却是个性情爽快、讨人喜欢的青年。与艾利乌德是从小一起长大的挚友。他加入了艾利乌德寻找父亲的旅程，此后一直与他同行。是能自如挥舞斧头的猛将。",
+   "feh": [
+    {
+     "nick": "奧斯提亞的勇將",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001003000054-2/",
+     "img": "hector_general_of_ostia"
+    },
+    {
+     "nick": "愛之祭典的鬥技者",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001003000217-2/",
+     "img": "hector_just_here_to_fight"
+    },
+    {
+     "nick": "奧斯提亞侯爵",
+     "cat": "傳承英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/hector_marquess_of_ostia/",
+     "img": "hector_marquess_of_ostia"
+    },
+    {
+     "nick": "偉大的重騎士",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001003000280-2/",
+     "img": "hector_brave_warrior"
+    },
+    {
+     "nick": "連翼的盟主",
+     "cat": "連翼英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001003000429/",
+     "img": "hector_dressed-up_duo"
+    },
+    {
+     "nick": "與好友的誓約",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001003000936-2/",
+     "img": "hector_sworn_friend"
+    },
+    {
+     "nick": "鋼鐵壯漢",
+     "cat": "響心英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001003001175-2/",
+     "img": "hector_steel_warrior"
+    },
+    {
+     "nick": "無所畏懼的突進",
+     "cat": "雙界英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001003001348-2/",
+     "img": "hector_into_the_fray"
+    }
+   ]
+  },
+  {
+   "name": "奥森",
+   "en": "Oswin",
+   "slug": "oswin",
+   "jp_name": "オズイン",
+   "jp": "オスティア家に仕える重騎士。真面目で堅物。ヘクトルの目付け役として旅に同行。武でならすオスティア重騎士の名に恥じない戦いで、みなを助けてくれる。",
+   "profile": "侍奉奥斯迪亚家的重骑士。认真而古板。作为赫克托耳的监护人随行。他的战斗无愧于以武闻名的奥斯迪亚重骑士之名，总能帮上大家的忙。",
+   "feh": [
+    {
+     "nick": "鐵壁的重騎士",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06003001001178-2/",
+     "img": "oswin_impregnable_knight"
+    }
+   ]
+  },
+  {
+   "name": "疾",
+   "en": "Guy",
+   "slug": "guy",
+   "jp_name": "ギィ",
+   "jp": "サカ地方出身の剣士。エリウッドの命を狙う謎の一団に、傭兵として雇われている。過去にマシューとの因縁をもつ、元気で活発な少年。",
+   "profile": "出身萨卡地方的剑士。被一个想要艾利乌德性命的神秘集团雇为佣兵。过去与马修有过一段因缘，是个精力充沛、活泼好动的少年。",
+   "feh": [
+    {
+     "nick": "庫特拉族的戰士",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06011003000814-2/",
+     "img": "guy_kutolah_blade"
+    }
+   ]
+  },
+  {
+   "name": "马利纳斯",
+   "en": "Merlinus",
+   "slug": "merlinus",
+   "feh": []
+  },
+  {
+   "name": "普莉希拉",
+   "en": "Priscilla",
+   "slug": "priscilla",
+   "jp_name": "プリシラ",
+   "jp": "エトルリア王国、カルレオン伯爵家の令嬢。お忍びで来たリキア地方のラウス侯爵領で、足止めをされ途方に暮れている。たよりなげな外見と、凛とした性格を持つ姫君。",
+   "profile": "艾特鲁斯坎王国卡鲁利昂伯爵家的千金。微服来到利西亚地方的拉乌斯侯爵领，却被困在那里，不知如何是好。外表看似柔弱，性格却很坚毅的公主。",
+   "feh": [
+    {
+     "nick": "深閨的公主",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06007004000113-2/",
+     "img": "priscilla_delicate_princess"
+    }
+   ]
+  },
+  {
+   "name": "雷万",
+   "en": "Raven",
+   "slug": "raven",
+   "jp_name": "レイヴァン",
+   "jp": "キアラン家に雇われていた腕の立つ傭兵。リキアの盟主オスティア侯爵家に恨みをもっていて侯弟であるヘクトルの命を狙っている。無愛想で内面の感情が表に出ない。",
+   "profile": "曾受雇于基亚兰家、身手不凡的佣兵。对利西亚的盟主奥斯迪亚侯爵家怀有恨意，想取侯弟赫克托耳的性命。为人冷淡，内心的情感从不表露在外。",
+   "feh": [
+    {
+     "nick": "高傲的傭兵",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06005001000050-2/",
+     "img": "leyvan_peerless_fighter"
+    }
+   ]
+  },
+  {
+   "name": "迦南斯",
+   "en": "Canas",
+   "slug": "canas",
+   "jp_name": "カナス",
+   "jp": "エリウッドたちが「魔の島」に渡るために訪れた港町で出会う学者くずれ。知識を深めることを趣味としていて、常に何冊もの本を抱えて行動している。のほほんとした人のよい性格。シャーマンとしては、まだ修行中。",
+   "profile": "艾利乌德一行为了渡海前往「魔之岛」，在一座港町遇到的半路出家的学者。以钻研知识为乐，总是抱着好几本书四处走动。性格悠闲，为人和善。作为巫师还在修行中。",
+   "feh": [
+    {
+     "nick": "知識的探究者",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06010004000258-2/",
+     "img": "canas_wisdom_seeker"
+    }
+   ]
+  },
+  {
+   "name": "达兹",
+   "en": "Dart",
+   "slug": "dart",
+   "feh": []
+  },
+  {
+   "name": "菲奥拉",
+   "en": "Fiora",
+   "slug": "fiora",
+   "jp_name": "フィオーラ",
+   "jp": "イリア天馬騎士団所属の傭兵。ある人物の依頼で、【魔の島】の異名を持つヴァロール島にて極秘任務にあたっている。生真面目で面倒見のよい性格。フロリーナの実の姉で、気弱な妹をいつも気にかけている。",
+   "profile": "伊利亚天马骑士团所属的佣兵。受某人委托，在有【魔之岛】之称的维罗尔岛执行秘密任务。认真，爱照顾人。是芙罗利娜的亲姐姐，总是挂念着胆小的妹妹。",
+   "feh": [
+    {
+     "nick": "盛夏的伊利亞騎士",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06010001000398/",
+     "img": "fiora_thawed-out_ilian"
+    },
+    {
+     "nick": "純潔無瑕的白翼",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06010001000488-2/",
+     "img": "fiora_airborne_warrior"
+    }
+   ]
+  },
+  {
+   "name": "拉加尔特",
+   "en": "Legault",
+   "slug": "legault",
+   "feh": [
+    {
+     "nick": "疾風",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029010000257-2/",
+     "img": "lagarto_the_hurricane"
+    }
+   ]
+  },
+  {
+   "name": "妮妮安",
+   "en": "Ninian",
+   "slug": "ninian",
+   "jp_name": "ニニアン",
+   "jp": "弟とともに、芸を披露しながら旅を続ける踊り子。危険を察知する不思議な能力の持ち主。いつも悲しみをたたえた表情をしている。",
+   "profile": "与弟弟一起四处表演、旅行的舞者。拥有察觉危险的不可思议的能力。脸上总是带着悲伤的神情。",
+   "feh": [
+    {
+     "nick": "宿命的巫女",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06019001000114/",
+     "img": "ninian_oracle_of_destiny"
+    },
+    {
+     "nick": "清爽的新娘",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06019001000253-2/",
+     "img": "ninian_bright-eyed_bride"
+    },
+    {
+     "nick": "被奪去心靈的冰龍",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06019001000802-2/",
+     "img": "ninian_frozen_heart"
+    },
+    {
+     "nick": "冰龍的巫女",
+     "cat": "傳承英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06019001000856-2/",
+     "img": "ninian_ice-dragon_oracle"
+    }
+   ]
+  },
+  {
+   "name": "伊莎多拉",
+   "en": "Isadora",
+   "slug": "isadora",
+   "feh": [
+    {
+     "nick": "費雷的守護騎士",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06002003001023-2/",
+     "img": "isadora_escort_of_pherae"
+    }
+   ]
+  },
+  {
+   "name": "奚斯",
+   "en": "Heath",
+   "slug": "heath",
+   "jp_name": "ヒース",
+   "jp": "ベルン王国からの逃亡兵。リキアに逃れた後は、ユバンスに拾われ彼の傭兵団に入る。騎士としての理想と誇りを何よりも重んじている。",
+   "profile": "伯尔尼王国的逃兵。逃到利西亚后被尤巴斯收留，加入了他的佣兵团。把作为骑士的理想与尊严看得比什么都重。",
+   "feh": [
+    {
+     "nick": "無國界騎士",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06009102000491-2/",
+     "img": "heath_wandering_knight"
+    },
+    {
+     "nick": "龍騎士忍道",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06009102000872-2/",
+     "img": "heath_wyvern_ninja"
+    }
+   ]
+  },
+  {
+   "name": "霍凯",
+   "en": "Hawkeye",
+   "slug": "hawkeye",
+   "jp_name": "ホークアイ",
+   "jp": "ナバタ砂漠の守護者。アトスの従者でもある。褐色の肌を持つ、寡黙な大男。",
+   "profile": "纳巴塔沙漠的守护者，也是阿特斯的随从。皮肤黝黑、沉默寡言的大个子。",
+   "feh": [
+    {
+     "nick": "沙漠的守護者",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06013002000051-2/",
+     "img": "hawkeye_desert_guardian"
+    },
+    {
+     "nick": "寡言的守護戰士",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06013002001055-2/",
+     "img": "hawkeye_taciturn_guardian"
+    }
+   ]
+  },
+  {
+   "name": "格伊兹",
+   "en": "Geitz",
+   "slug": "geitz",
+   "feh": []
+  },
+  {
+   "name": "法瑞娜",
+   "en": "Farina",
+   "slug": "farina",
+   "feh": [
+    {
+     "nick": "出眾的天馬騎士",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06010002000644-2/",
+     "img": "farina_the_great_wing"
+    }
+   ]
+  },
+  {
+   "name": "潘特",
+   "en": "Pent",
+   "slug": "pent",
+   "jp_name": "パント",
+   "jp": "エトルリア王国屈指の大貴族、リグレ公爵。ナバタ砂漠で一人、遺跡の採掘をしている時にならず者の一団に襲われる。その時、助けに入ったエリウッドたちと知り合うことに。現【魔道軍将】でもある。",
+   "profile": "艾特鲁斯坎王国数一数二的大贵族，雷格尔公爵。独自在纳巴塔沙漠发掘遗迹时，遭到一群无赖袭击，由此结识了前来相助的艾利乌德等人。同时也是现任的【魔道军将】。",
+   "feh": [
+    {
+     "nick": "高尚的新郎",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06007001000380/",
+     "img": "pant_fancy_fiance"
+    },
+    {
+     "nick": "銀之魔道軍將",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06007001000646-2/",
+     "img": "pant_mage_general"
+    }
+   ]
+  },
+  {
+   "name": "露依斯",
+   "en": "Louise",
+   "slug": "louise",
+   "jp_name": "ルイーズ",
+   "jp": "リグレ公爵夫人。輝く美貌と優雅な仕草で、見るものを魅了する。性格は、おっとりしていて世間知らず。夫であるパントに常に寄り添い、従う良妻。",
+   "profile": "雷格尔公爵夫人。美貌耀眼、举止优雅，令见到她的人无不着迷。性格悠然大方，不谙世事。是一位常伴丈夫潘特左右、处处顺从他的贤妻。",
+   "feh": [
+    {
+     "nick": "永恆的奉獻",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06007002000381/",
+     "img": "luise_eternal_devotion"
+    },
+    {
+     "nick": "金紫的貴婦",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06007002000645-2/",
+     "img": "luise_lady_of_violets"
+    }
+   ]
+  },
+  {
+   "name": "卡雷尔",
+   "en": "Karel",
+   "slug": "karel",
+   "feh": [
+    {
+     "nick": "劍魔",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06011001000112-2/",
+     "img": "karel_sword_demon"
+    }
+   ]
+  },
+  {
+   "name": "哈根",
+   "en": "Harken",
+   "slug": "harken",
+   "feh": [
+    {
+     "nick": "影之勇者",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06002002001024-2/",
+     "img": "harken_troubled_warrior"
+    }
+   ]
+  },
+  {
+   "name": "妮诺",
+   "en": "Nino",
+   "slug": "nino",
+   "jp_name": "ニノ",
+   "jp": "ソーニャの娘。母親に疎まれ、邪険に扱われているが、めげず、明るく振舞う健気な少女。魔道の才能はかなり高い。義理の兄であるロイド、ライナスを初め、【黒い牙】の仲間たちには、とても可愛がられている。",
+   "profile": "索妮娅的女儿。虽然被母亲嫌弃、冷落，却毫不气馁，努力表现得开朗，是个惹人怜爱的少女。魔法天赋相当高。以义兄罗依德、莱纳斯为首，【黑之牙】的伙伴们都非常疼爱她。",
+   "feh": [
+    {
+     "nick": "魔道驕子",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029009000083/",
+     "img": "nino_pious_mage"
+    },
+    {
+     "nick": "幽暗的白花",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029009000255/",
+     "img": "nino2_pale_flower"
+    },
+    {
+     "nick": "綻放於聖夜的暗之花",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029009000461/",
+     "img": "nino_flower_of_frost"
+    },
+    {
+     "nick": "魔道精靈的寵兒",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029009000907-2/",
+     "img": "nino_spirited_sorcerer"
+    },
+    {
+     "nick": "心與牙同在",
+     "cat": "響心英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029009001021-2/",
+     "img": "nino_heart-to-heart"
+    },
+    {
+     "nick": "奔放的夏日光景",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029009001254-2/",
+     "img": "nino_burst_of_summer"
+    }
+   ]
+  },
+  {
+   "name": "贾法尔",
+   "en": "Jaffar",
+   "slug": "jaffar",
+   "jp_name": "ジャファル",
+   "jp": "エリウッドを狙う暗殺集団の一員であること以外、不明。氷のように冷たい目を持つ油断ならない男。できれば直接対決は避けたい存在。",
+   "profile": "除了是想取艾利乌德性命的暗杀集团的一员之外，其他一概不明。有着冰一般冷酷的眼神，是个不能掉以轻心的男人。如果可以，最好避免与他正面交锋。",
+   "feh": [
+    {
+     "nick": "死神",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029007000110/",
+     "img": "jaffar_angel_of_death"
+    },
+    {
+     "nick": "聖夜的死神",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029007000464/",
+     "img": "jaffar_angel_of_night"
+    }
+   ]
+  },
+  {
+   "name": "维达",
+   "en": "Vaida",
+   "slug": "vaida",
+   "feh": [
+    {
+     "nick": "龍牙將軍",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06008003001179-2/",
+     "img": "vajda_dracofang_general"
+    }
+   ]
+  },
+  {
+   "name": "卡尔拉",
+   "en": "Karla",
+   "slug": "karla",
+   "feh": [
+    {
+     "nick": "劍姬",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06011002000256-2/",
+     "img": "karla_sword_vassal"
+    },
+    {
+     "nick": "斬斷熱沙的鬥氣",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06011002000761-2/",
+     "img": "karla_sun-piercing_steel"
+    },
+    {
+     "nick": "高雅的春天夢境",
+     "cat": "雙界英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06011002000923-2/",
+     "img": "karla_spring_reveries"
+    }
+   ]
+  },
+  {
+   "name": "雷钠多",
+   "en": "Renault",
+   "slug": "renault",
+   "feh": []
+  },
+  {
+   "name": "阿特斯",
+   "en": "Athos",
+   "slug": "athos",
+   "feh": [
+    {
+     "nick": "見證一切之人",
+     "cat": "神階英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06059005001202-2/",
+     "img": "athos_omniscient_one"
+    }
+   ]
+  },
+  {
+   "name": "奈哥尔",
+   "en": "Nergal",
+   "slug": "nergal",
+   "jp_name": "ネルガル",
+   "jp": "【黒い牙】の影の支配者。その正体は全て謎に包まれている。エリウッドの父、エルバート失踪のカギを握る人物であることは間違いないようだが・・・。",
+   "profile": "【黑之牙】幕后的支配者，真实身份完全是个谜。他无疑是艾利乌德之父埃尔伯特失踪一事的关键人物……",
+   "feh": [
+    {
+     "nick": "拋棄理想鄉之人",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029001001094-2/",
+     "img": "nergal_traitor_to_nabata"
+    }
+   ]
+  },
+  {
+   "name": "艾菲迪鲁",
+   "en": "Ephidel",
+   "slug": "ephidel",
+   "jp_name": "エフィデル",
+   "jp": "リキアで暗躍する謎の組織【黒い牙】の一員。ラウス侯ダーレンに取り入り、盟主オスティア家への反乱を唆す。黒いローブで全身を包み込み、表には姿を見せない不気味な男。時折、目深にかぶったフードから金色に光る双眸が覗く。",
+   "profile": "在利西亚暗中活动的神秘组织【黑之牙】的一员。他接近拉乌斯侯达林，唆使他反叛盟主奥斯迪亚家。全身裹在黑色长袍里，从不露面，是个令人毛骨悚然的男人。偶尔能从压得很低的兜帽下看到一双闪着金光的眼睛。",
+   "feh": []
+  },
+  {
+   "name": "索妮娅",
+   "en": "Sonia",
+   "slug": "sonia",
+   "jp_name": "ソーニャ",
+   "jp": "【黒い牙】首領、ブレンダンの後妻。絶世の美女だが、醸しだすイメージは“闇”に属するものである。ネルガルの腹心の一人。",
+   "profile": "【黑之牙】首领布利丹的续弦。是绝世美女，散发出的气息却属于“黑暗”。奈哥尔的心腹之一。",
+   "feh": [
+    {
+     "nick": "冷酷無情的妖姬",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029003000648-2/",
+     "img": "sonja_inhuman_beauty"
+    }
+   ]
+  },
+  {
+   "name": "罗依德",
+   "en": "Lloyd",
+   "slug": "lloyd",
+   "jp_name": "ロイド",
+   "jp": "ベルンに本拠地を持つ暗殺集団【黒い牙】の刺客。首領の息子で、その剣の腕は「達人」の域。何事も冷静に判断をくだすタイプ。通称【白狼（はくろう）】。",
+   "profile": "以伯尔尼为据点的暗杀集团【黑之牙】的刺客。首领之子，剑术达到了「达人」的境界。凡事都能冷静判断。人称【白狼】。",
+   "feh": [
+    {
+     "nick": "白狼",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029005000131-2/",
+     "img": "lloyd_white_wolf"
+    },
+    {
+     "nick": "復仇的白狼",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029005001095-2/",
+     "img": "lloyd_vengeful_wolf"
+    }
+   ]
+  },
+  {
+   "name": "莱纳斯",
+   "en": "Linus",
+   "slug": "linus",
+   "jp_name": "ライナス",
+   "jp": "実兄であるロイドと常に行動を共にする。感情的になりやすく拳が先に出るタイプ。長身の大男。通称【狂犬】。",
+   "profile": "总是与亲哥哥罗依德一同行动。容易感情用事，往往先动拳头。身材高大的壮汉。人称【狂犬】。",
+   "feh": [
+    {
+     "nick": "狂犬",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029006000259-2/",
+     "img": "linus_mad_dog"
+    },
+    {
+     "nick": "黑暗中的狂犬",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029006000949-2/",
+     "img": "linus_savage_dog"
+    }
+   ]
+  },
+  {
+   "name": "乌露斯拉",
+   "en": "Ursula",
+   "slug": "ursula",
+   "feh": [
+    {
+     "nick": "蒼鴉",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029008000081/",
+     "img": "ursula_blue_crow"
+    },
+    {
+     "nick": "夏日的蒼鴉",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029008000397/",
+     "img": "ursula_clear-sky_crow"
+    },
+    {
+     "nick": "高雅端麗的蒼鴉",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029008000906-2/",
+     "img": "ursula_royal-blue_crow"
+    },
+    {
+     "nick": "黑暗中舞動的蒼鴉",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029008001093-2/",
+     "img": "ursula_blackened_crow"
+    }
+   ]
+  },
+  {
+   "name": "琳斯特拉",
+   "en": "Limstella",
+   "slug": "limstella",
+   "feh": [
+    {
+     "nick": "被創造的生命",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06029002000815-2/",
+     "img": "limstella_living_construct"
+    }
+   ]
+  },
+  {
+   "name": "布拉米蒙德",
+   "en": "Bramimond",
+   "slug": "bramimond",
+   "feh": [
+    {
+     "nick": "充滿謎團之人",
+     "cat": "神階英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06059006000503-2/",
+     "img": "bramimond_the_enigma"
+    }
+   ]
+  },
+  {
+   "name": "塞菲尔",
+   "en": "Zephiel",
+   "slug": "zephiel",
+   "feh": [
+    {
+     "nick": "年少霸王的冬祭",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06005001000462/",
+     "img": "zephiel_winters_crown"
+    }
+   ]
+  },
+  {
+   "name": "尤瑟",
+   "en": "Uther",
+   "slug": "uther",
+   "feh": [
+    {
+     "nick": "勤儉尚武的侯爵",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06003000501177-2/",
+     "img": "uther_frugal_militarist"
+    }
+   ]
+  },
+  {
+   "name": "费格斯",
+   "en": "Fargus",
+   "slug": "fargus",
+   "feh": [
+    {
+     "nick": "巴頓海的首領",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06049005001026-2/",
+     "img": "fergus_badon_buccaneer"
+    }
+   ]
+  },
+  {
+   "name": "蕾拉",
+   "en": "Leila",
+   "slug": "leila",
+   "feh": [
+    {
+     "nick": "潛藏在牙之巢的花朵",
+     "cat": "英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06003002100489-2/",
+     "img": "leila_rose_amid_fangs"
+    },
+    {
+     "nick": "密探怪盜",
+     "cat": "超英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06003002100836-2/",
+     "img": "laila_keen_lookout"
+    },
+    {
+     "nick": "華麗之影",
+     "cat": "魔器英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06003004001176-2/",
+     "img": "laila_superb_shadow"
+    }
+   ]
+  }
+ ]
+}
