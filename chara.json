@@ -137,10 +137,22 @@
      "img": "flolina_lovely_flier"
     },
     {
+     "nick": "友情的雙忍 琳",
+     "cat": "連翼英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001002000582-2/",
+     "img": "lin_ninja-friend_duo"
+    },
+    {
      "nick": "晴空的天馬騎士",
      "cat": "開花英雄",
      "url": "https://guide.fire-emblem-heroes.com/zh/06010003000811-2/",
      "img": "flolina_azure-sky_knight"
+    },
+    {
+     "nick": "飛舞的雙翼 希爾妲",
+     "cat": "雙界英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/12004007001338-2/",
+     "img": "hilda_skyward_wings"
     }
    ]
   },
@@ -192,6 +204,12 @@
      "cat": "英雄",
      "url": "https://guide.fire-emblem-heroes.com/zh/06003003000088-2/",
      "img": "serra_outspoken_cleric"
+    },
+    {
+     "nick": "夏之女神的加護 賽莉卡",
+     "cat": "雙界英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/02002001001253-2/",
+     "img": "cellica_sunlit_priestesses"
     }
    ]
   },
@@ -339,6 +357,12 @@
      "img": "eliwood_marquess_pherae"
     },
     {
+     "nick": "雙炎的新郎 羅伊",
+     "cat": "雙界英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/05001001000804-2/",
+     "img": "roy_blazing_bachelors"
+    },
+    {
      "nick": "與好友的約定",
      "cat": "超英雄",
      "url": "https://guide.fire-emblem-heroes.com/zh/06001001000935-2/",
@@ -349,6 +373,12 @@
      "cat": "響心英雄",
      "url": "https://guide.fire-emblem-heroes.com/zh/06001001001356-2/",
      "img": "eliwod_noble_ablaze"
+    },
+    {
+     "nick": "胸懷大志的英傑 阿雷武",
+     "cat": "雙界英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/02001001001383-2/",
+     "img": "arum_for_others_sake"
     }
    ]
   },
@@ -627,6 +657,12 @@
      "img": "ninian_bright-eyed_bride"
     },
     {
+     "nick": "龍族的希望 琪姬",
+     "cat": "雙界英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/01010001000571-2/",
+     "img": "tiki_harmonic_hope"
+    },
+    {
      "nick": "被奪去心靈的冰龍",
      "cat": "英雄",
      "url": "https://guide.fire-emblem-heroes.com/zh/06019001000802-2/",
@@ -763,6 +799,12 @@
      "cat": "英雄",
      "url": "https://guide.fire-emblem-heroes.com/zh/06007002000645-2/",
      "img": "luise_lady_of_violets"
+    },
+    {
+     "nick": "愛與守護的神射手 伊葛雷努",
+     "cat": "雙界英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/05010003001051-2/",
+     "img": "igrene_sworn_protectors"
     }
    ]
   },
@@ -895,6 +937,12 @@
      "cat": "雙界英雄",
      "url": "https://guide.fire-emblem-heroes.com/zh/06011002000923-2/",
      "img": "karla_spring_reveries"
+    },
+    {
+     "nick": "雙輪劍姬 菲爾",
+     "cat": "雙界英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/05008006001283-2/",
+     "img": "fir_dual_warriors"
     }
    ]
   },

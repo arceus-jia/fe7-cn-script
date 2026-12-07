@@ -90,6 +90,8 @@ def main():
     hector = open(os.path.join(site, 'chara', 'hector.html'), encoding='utf-8').read()
     assert '现任侯爵尤瑟的弟弟' in hector and 'img/chara/art/hector.jpg' in hector and hector.count('img/chara/feh/') == 9 and 'support/sup' in hector  # 官网介绍、立绘、FEH 形象、支援
     assert sum(c['sf'] for c in chara) == 52
+    florina = open(os.path.join(site, 'chara', 'florina.html'), encoding='utf-8').read()  # 双人英雄在搭档的主页上也要有
+    assert 'lin_ninja-friend_duo' in florina and 'hilda_skyward_wings' in florina
     mpage = open(os.path.join(site, 'other', 'music.html'), encoding='utf-8').read()  # 播放器浮在顶部时 ⋮ 菜单往上展开，「下载」会出屏幕：原生菜单去掉下载，播放器栏另放链接
     assert 'controlslist="nodownload"' in mpage and 'id="dl"' in mpage and mpage.index('class="player"') < mpage.index('class="tracks"')
     print('完成：', out, site)
