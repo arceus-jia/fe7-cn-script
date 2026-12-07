@@ -88,7 +88,7 @@ def main():
     assert (3, 4, (0,)) in [r[:3] for r in caelin['reinf']]
     assert {c['name'] for c in chara} <= set(art['portrait'])  # chara.json 的名字都对得上游戏里的人物
     hector = open(os.path.join(site, 'chara', 'hector.html'), encoding='utf-8').read()
-    assert '现任侯爵尤瑟的弟弟' in hector and 'img/chara/art/hector.jpg' in hector and hector.count('img/chara/feh/') == 8 and 'support/sup' in hector  # 官网介绍、立绘、FEH 形象、支援
+    assert '现任侯爵尤瑟的弟弟' in hector and 'img/chara/art/hector.jpg' in hector and hector.count('img/chara/feh/') == 9 and 'support/sup' in hector  # 官网介绍、立绘、FEH 形象、支援
     assert sum(c['sf'] for c in chara) == 52
     print('完成：', out, site)
 

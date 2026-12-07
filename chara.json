@@ -62,6 +62,18 @@
      "img": "lin_blazing_whirlwind"
     },
     {
+     "nick": "呼喚希望的風 馬克",
+     "cat": "連翼英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001000500934-2/",
+     "img": "mark_winds_of_hope"
+    },
+    {
+     "nick": "烈火紋章士",
+     "cat": "紋章士英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001002001185-2/",
+     "img": "lin_of_blazing"
+    },
+    {
      "nick": "草原之風",
      "cat": "神階英雄",
      "url": "https://guide.fire-emblem-heroes.com/zh/06001002001295-2/",
@@ -458,6 +470,12 @@
      "cat": "雙界英雄",
      "url": "https://guide.fire-emblem-heroes.com/zh/06001003001348-2/",
      "img": "hector_into_the_fray"
+    },
+    {
+     "nick": "天雷紋章士",
+     "cat": "紋章士英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06001003001428-2/",
+     "img": "hector_of_strength"
     }
    ]
   },
@@ -619,6 +637,12 @@
      "cat": "傳承英雄",
      "url": "https://guide.fire-emblem-heroes.com/zh/06019001000856-2/",
      "img": "ninian_ice-dragon_oracle"
+    },
+    {
+     "nick": "清冰的舞者",
+     "cat": "相連英雄",
+     "url": "https://guide.fire-emblem-heroes.com/zh/06019001001357-2/",
+     "img": "ninian_heartfelt_dancer"
     }
    ]
   },
