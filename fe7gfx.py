@@ -87,6 +87,26 @@ def screen(d, tiles, tsa, pals, bottom_up=False, w=30, h=20):
     return c
 
 
+def chapter_map(d, ptrs, a):
+    """关卡地图（每格 16×16，开场时的地形）。a 处 5 字节依次是 图块集1、图块集2、调色板、图块组合表、地图 在指针表 ptrs 里的编号。
+    图块集 LZ77，有第二组时两组各 0x4000 字节接着放；组合表 LZ77，每个组合 4 个 u16（左上、右上、左下、右下：图块号/翻转/调色板），
+    后面是地形表；地图 LZ77，头 2 字节是宽高（格），之后每格 u16 = 组合号 × 4。"""
+    P = lambda i: _u32(d, ptrs + 4 * i) - 0x08000000
+    o1, o2, pal, cfg, mp = d[a:a + 5]
+    tiles = lz77(d, P(o1)) + (lz77(d, P(o2)) if o2 else b'')
+    pals = [palette(d, P(pal) + 32 * j) for j in range(16)]
+    c, m = lz77(d, P(cfg)), lz77(d, P(mp))
+    w, h = m[0], m[1]
+    cv = Canvas(w * 16, h * 16)
+    for i in range(w * h):
+        mt = struct.unpack_from('<H', m, 2 + 2 * i)[0] >> 2
+        for q in range(4):
+            v = struct.unpack_from('<H', c, mt * 8 + 2 * q)[0]
+            cv.put_tile4(tiles, v & 0x3FF, i % w * 16 + q % 2 * 8, i // w * 16 + q // 2 * 8, pals[v >> 12],
+                         transparent=False, flip_h=bool(v & 0x400), flip_v=bool(v & 0x800))
+    return cv
+
+
 PORTRAIT_TABLE = 0xD5E23C  # 每项 0x1C：[大头像图块][小头像(LZ77)][调色板]…
 # 大头像：ROM 里是 32×4 图块的长条，按 (起始列, 起始行, 宽, 高) -> 头像中 (列, 行) 拼成 12×10 图块（96×80）
 FACE_LAYOUT = [((0, 0, 8, 4), (2, 0)), ((8, 0, 8, 4), (2, 4)), ((16, 0, 4, 2), (2, 8)),

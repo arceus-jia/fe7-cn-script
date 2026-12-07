@@ -92,6 +92,10 @@ def main():
     assert sum(c['sf'] for c in chara) == 52
     florina = open(os.path.join(site, 'chara', 'florina.html'), encoding='utf-8').read()  # 双人英雄在搭档的主页上也要有
     assert 'lin_ninja-friend_duo' in florina and 'hilda_skyward_wings' in florina
+    assert len(art['map']) == 48 and art['map'][0][1:] == (240, 160) and art['map'][37][1:] == (480, 448)  # 关卡地图：序章 15×10 格、艾26章 30×28 格
+    c31 = open(os.path.join(site, 'story', 'c31.html'), encoding='utf-8').read()  # 剧情页在正文后放收起的「本章地图」，分路线的两张都有
+    assert c31.index('<details class="chmap">') > c31.rindex('class="av"') and 'img/map/31.png' in c31 and 'img/map/32.png' in c31
+    assert 'img/map/47.png' in open(os.path.join(site, 'data', 'enemies.html'), encoding='utf-8').read()
     mpage = open(os.path.join(site, 'other', 'music.html'), encoding='utf-8').read()  # 播放器浮在顶部时 ⋮ 菜单往上展开，「下载」会出屏幕：原生菜单去掉下载，播放器栏另放链接
     assert 'controlslist="nodownload"' in mpage and 'id="dl"' in mpage and mpage.index('class="player"') < mpage.index('class="tracks"')
     print('完成：', out, site)
