@@ -241,9 +241,10 @@ form.search button{font:inherit;font-size:15px;padding:.35em 1.2em;border:0;bord
 mark{background:var(--mark);color:inherit;border-radius:2px}
 
 /* 游戏音乐：顶部固定播放器 + 曲目列表 */
-.player{position:sticky;top:0;z-index:5;background:var(--paper);padding:.7em 0 .5em;border-bottom:1px solid var(--line)}
+.player{position:sticky;top:0;z-index:5;background:var(--paper);padding:.6em 0 .5em;border-bottom:1px solid var(--line)}
 .player audio{display:block;width:100%}
-.player p{margin:.3em 0 0;font-size:14px;color:var(--muted)}
+.player p{display:flex;justify-content:space-between;gap:1em;margin:0 0 .3em;font-size:14px;color:var(--muted)}
+.player p a{flex:none}
 .tracks{list-style:none;padding:0;margin:.4em 0}
 .tracks button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:2.6em 1fr;width:100%;padding:.5em .6em;border-bottom:1px dashed var(--line);line-height:1.5}
 .tracks button:hover{background:var(--card)}
